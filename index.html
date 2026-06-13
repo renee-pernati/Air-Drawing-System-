@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Air Drawing System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="app-header">
+      <h1>✋ Air Drawing System</h1>
+      <p class="subtitle">Draw in the air using hand gestures — powered by MediaPipe Hands</p>
+    </header>
+
+    <!-- Main layout -->
+    <main class="main-layout">
+      <!-- Video + Canvas stage -->
+      <section class="stage">
+        <div class="video-wrapper">
+          <video id="webcam" autoplay playsinline muted></video>
+          <canvas id="overlayCanvas"></canvas>
+          <canvas id="drawCanvas"></canvas>
+
+          <!-- Status badge showing current gesture -->
+          <div id="statusBadge" class="status-badge status-idle">
+            <span class="status-dot"></span>
+            <span id="statusText">Initializing...</span>
+          </div>
+
+          <!-- Loading overlay -->
+          <div id="loadingOverlay" class="loading-overlay">
+            <div class="spinner"></div>
+            <p id="loadingText">Loading camera & hand-tracking model...</p>
+          </div>
+
+          <!-- Error overlay -->
+          <div id="errorOverlay" class="error-overlay hidden">
+            <div class="error-box">
+              <h2>⚠️ Something went wrong</h2>
+              <p id="errorText">Unknown error.</p>
+              <button id="retryBtn" class="btn btn-primary">Retry</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Controls panel -->
+      <aside class="controls-panel">
+        <h2>Controls</h2>
+
+        <!-- Color Picker -->
+        <div class="control-group">
+          <label for="colorPicker">Brush Color</label>
+          <div class="color-row">
+            <input type="color" id="colorPicker" value="#00e0ff" />
+            <div class="preset-colors">
+              <button class="preset-color" style="background:#00e0ff" data-color="#00e0ff" title="Cyan"></button>
+              <button class="preset-color" style="background:#ff3b30" data-color="#ff3b30" title="Red"></button>
+              <button class="preset-color" style="background:#34c759" data-color="#34c759" title="Green"></button>
+              <button class="preset-color" style="background:#ffcc00" data-color="#ffcc00" title="Yellow"></button>
+              <button class="preset-color" style="background:#bf5af2" data-color="#bf5af2" title="Purple"></button>
+              <button class="preset-color" style="background:#ffffff" data-color="#ffffff" title="White"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Brush Size -->
+        <div class="control-group">
+          <label for="brushSize">Brush Size: <span id="brushSizeValue">6</span>px</label>
+          <input type="range" id="brushSize" min="1" max="50" value="6" />
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="control-group button-grid">
+          <button id="undoBtn" class="btn btn-secondary" title="Undo last stroke">
+            ↶ Undo
+          </button>
+          <button id="redoBtn" class="btn btn-secondary" title="Redo last stroke">
+            ↷ Redo
+          </button>
+          <button id="clearBtn" class="btn btn-danger" title="Clear entire canvas">
+            🗑 Clear
+          </button>
+          <button id="saveBtn" class="btn btn-success" title="Save drawing as PNG">
+            💾 Save PNG
+          </button>
+        </div>
+
+        <!-- Toggle Camera Feed -->
+        <div class="control-group">
+          <label class="toggle-row">
+            <span>Show Camera Feed</span>
+            <input type="checkbox" id="toggleCamera" checked />
+          </label>
+          <label class="toggle-row">
+            <span>Show Hand Skeleton</span>
+            <input type="checkbox" id="toggleSkeleton" checked />
+          </label>
+        </div>
+
+        <!-- Gesture Guide -->
+        <div class="control-group gesture-guide">
+          <h3>Gesture Guide</h3>
+          <ul>
+            <li><span class="gesture-icon">☝️</span> <strong>One finger up</strong> — Draw</li>
+            <li><span class="gesture-icon">🖐</span> <strong>Open palm</strong> — Erase canvas</li>
+            <li><span class="gesture-icon">✊</span> <strong>Closed fist</strong> — Pause drawing</li>
+            <li><span class="gesture-icon">🤏</span> <strong>Pinch (thumb + index)</strong> — Move position without drawing</li>
+          </ul>
+        </div>
+
+        <!-- Keyboard shortcuts -->
+        <div class="control-group gesture-guide">
+          <h3>Keyboard Shortcuts</h3>
+          <ul>
+            <li><strong>Ctrl/Cmd + Z</strong> — Undo</li>
+            <li><strong>Ctrl/Cmd + Y</strong> — Redo</li>
+            <li><strong>Ctrl/Cmd + S</strong> — Save PNG</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      <p>Built with MediaPipe Hands • Works best in good lighting with hand clearly visible to webcam</p>
+    </footer>
+  </div>
+
+  <!-- MediaPipe Hands & Camera Utils (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+  <!-- App script -->
+  <script src="script.js"></script>
+</body>
+</html>
